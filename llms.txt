@@ -154,28 +154,31 @@ for no email address.
 <!-- kx:states:llms:start -->
 ## Business events by state
 
-Checked at the source and refreshed weekly. Last run 2026-11-30. Each page lists what is scheduled in that state over the next few months, with the host, the date and the cost as the host states it.
+Checked at the source and refreshed weekly. Last run 2026-12-08. Each page lists what is scheduled in that state over the next few months, with the host, the date and the cost as the host states it.
 
-- [Business events in Alabama](https://sidekixhq.com/business-events/alabama.html): 17 upcoming events for people starting, growing or leading a business in Alabama.
-- [Business events in Arizona](https://sidekixhq.com/business-events/arizona.html): 17 upcoming events for people starting, growing or leading a business in Arizona.
-- [Business events in District of Columbia](https://sidekixhq.com/business-events/district-of-columbia.html): 10 upcoming events for people starting, growing or leading a business in District of Columbia.
-- [Business events in Florida](https://sidekixhq.com/business-events/florida.html): 17 upcoming events for people starting, growing or leading a business in Florida.
+- [Business events in Alabama](https://sidekixhq.com/business-events/alabama.html): 18 upcoming events for people starting, growing or leading a business in Alabama.
+- [Business events in Arizona](https://sidekixhq.com/business-events/arizona.html): 12 upcoming events for people starting, growing or leading a business in Arizona.
+- [Business events in Arkansas](https://sidekixhq.com/business-events/arkansas.html): 10 upcoming events for people starting, growing or leading a business in Arkansas.
+- [Business events in California](https://sidekixhq.com/business-events/california.html): 18 upcoming events for people starting, growing or leading a business in California.
+- [Business events in District of Columbia](https://sidekixhq.com/business-events/district-of-columbia.html): 9 upcoming events for people starting, growing or leading a business in District of Columbia.
+- [Business events in Florida](https://sidekixhq.com/business-events/florida.html): 16 upcoming events for people starting, growing or leading a business in Florida.
 - [Business events in Illinois](https://sidekixhq.com/business-events/illinois.html): 44 upcoming events for people starting, growing or leading a business in Illinois.
-- [Business events in Indiana](https://sidekixhq.com/business-events/indiana.html): 11 upcoming events for people starting, growing or leading a business in Indiana.
+- [Business events in Indiana](https://sidekixhq.com/business-events/indiana.html): 13 upcoming events for people starting, growing or leading a business in Indiana.
 - [Business events in Iowa](https://sidekixhq.com/business-events/iowa.html): 12 upcoming events for people starting, growing or leading a business in Iowa.
-- [Business events in Louisiana](https://sidekixhq.com/business-events/louisiana.html): 37 upcoming events for people starting, growing or leading a business in Louisiana.
-- [Business events in Maryland](https://sidekixhq.com/business-events/maryland.html): 34 upcoming events for people starting, growing or leading a business in Maryland.
+- [Business events in Louisiana](https://sidekixhq.com/business-events/louisiana.html): 31 upcoming events for people starting, growing or leading a business in Louisiana.
+- [Business events in Maryland](https://sidekixhq.com/business-events/maryland.html): 32 upcoming events for people starting, growing or leading a business in Maryland.
 - [Business events in Montana](https://sidekixhq.com/business-events/montana.html): 13 upcoming events for people starting, growing or leading a business in Montana.
-- [Business events in New York](https://sidekixhq.com/business-events/new-york.html): 44 upcoming events for people starting, growing or leading a business in New York.
-- [Business events in North Carolina](https://sidekixhq.com/business-events/north-carolina.html): 84 upcoming events for people starting, growing or leading a business in North Carolina.
-- [Business events in Ohio](https://sidekixhq.com/business-events/ohio.html): 35 upcoming events for people starting, growing or leading a business in Ohio.
-- [Business events in Oklahoma](https://sidekixhq.com/business-events/oklahoma.html): 9 upcoming events for people starting, growing or leading a business in Oklahoma.
-- [Business events in Oregon](https://sidekixhq.com/business-events/oregon.html): 17 upcoming events for people starting, growing or leading a business in Oregon.
-- [Business events in Pennsylvania](https://sidekixhq.com/business-events/pennsylvania.html): 45 upcoming events for people starting, growing or leading a business in Pennsylvania.
-- [Business events in South Carolina](https://sidekixhq.com/business-events/south-carolina.html): 9 upcoming events for people starting, growing or leading a business in South Carolina.
-- [Business events in Texas](https://sidekixhq.com/business-events/texas.html): 80 upcoming events for people starting, growing or leading a business in Texas.
-- [Business events in Utah](https://sidekixhq.com/business-events/utah.html): 11 upcoming events for people starting, growing or leading a business in Utah.
-- [Business events in Virginia](https://sidekixhq.com/business-events/virginia.html): 44 upcoming events for people starting, growing or leading a business in Virginia.
+- [Business events in New Jersey](https://sidekixhq.com/business-events/new-jersey.html): 8 upcoming events for people starting, growing or leading a business in New Jersey.
+- [Business events in New York](https://sidekixhq.com/business-events/new-york.html): 38 upcoming events for people starting, growing or leading a business in New York.
+- [Business events in North Carolina](https://sidekixhq.com/business-events/north-carolina.html): 85 upcoming events for people starting, growing or leading a business in North Carolina.
+- [Business events in Ohio](https://sidekixhq.com/business-events/ohio.html): 33 upcoming events for people starting, growing or leading a business in Ohio.
+- [Business events in Oklahoma](https://sidekixhq.com/business-events/oklahoma.html): 8 upcoming events for people starting, growing or leading a business in Oklahoma.
+- [Business events in Oregon](https://sidekixhq.com/business-events/oregon.html): 20 upcoming events for people starting, growing or leading a business in Oregon.
+- [Business events in Pennsylvania](https://sidekixhq.com/business-events/pennsylvania.html): 40 upcoming events for people starting, growing or leading a business in Pennsylvania.
+- [Business events in Tennessee](https://sidekixhq.com/business-events/tennessee.html): 12 upcoming events for people starting, growing or leading a business in Tennessee.
+- [Business events in Texas](https://sidekixhq.com/business-events/texas.html): 75 upcoming events for people starting, growing or leading a business in Texas.
+- [Business events in Utah](https://sidekixhq.com/business-events/utah.html): 12 upcoming events for people starting, growing or leading a business in Utah.
+- [Business events in Virginia](https://sidekixhq.com/business-events/virginia.html): 42 upcoming events for people starting, growing or leading a business in Virginia.
 
 <!-- kx:states:llms:end -->
 
