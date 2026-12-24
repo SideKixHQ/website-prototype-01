@@ -20,6 +20,8 @@ They now come from the same place the app reads them, so the two always match.
   choices and "Other", with a search box that finds the rest as people type.
   Choices already made stay at the top. What is sent has not changed: choices
   still go by name.
+- Search also knows other names for a choice ("airbnb", "mechanic") once the API
+  sends them, and forgives small typos.
 - The short lists stay in the page and are used if the lists cannot be loaded.
 - The progress bar keeps finished steps gold. They were vanishing, because they
   share a class name with the hidden thank-you panel.

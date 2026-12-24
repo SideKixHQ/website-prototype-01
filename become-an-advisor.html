@@ -2525,12 +2525,40 @@ try{
 
   function fold(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
   function words(s){ return s.split(/[^a-z0-9]+/).filter(Boolean); }
-  function rank(label,q){
-    if(label.indexOf(q)===0) return 0;
-    if((' '+label.replace(/[^a-z0-9]/g,' ')).indexOf(' '+q.replace(/[^a-z0-9]/g,' '))>-1) return 1;
-    var has=words(label), typed=words(q);
-    if(typed.length && typed.every(function(w){ return has.some(function(h){ return h.indexOf(w)===0; }); })) return 2;
-    return label.indexOf(q)>-1 ? 3 : -1;
+  function wordIn(name,q){ return (' '+name.replace(/[^a-z0-9]/g,' ')).indexOf(' '+q.replace(/[^a-z0-9]/g,' '))>-1; }
+  /* closest name first, then the option's other names ("airbnb") */
+  function rank(o,q){
+    var label=o.key, typed=words(q);
+    if(label===q || o.aliases.indexOf(q)>-1) return 0;
+    if(label.indexOf(q)===0) return 1;
+    if(wordIn(label,q)) return 2;
+    if(o.aliases.some(function(a){ return wordIn(a,q); })) return 3;
+    if(typed.length && typed.every(function(w){ return o.words.some(function(h){ return h.indexOf(w)===0; }); })) return 4;
+    return q.length>3 && label.indexOf(q)>-1 ? 5 : -1;
+  }
+  /* letters inserted, dropped, changed or swapped to turn a typed word into the start of another */
+  function off(a,b){
+    var before=[], prev=[], cur, i, j, best;
+    for(j=0;j<=b.length;j++) prev.push(j);
+    for(i=1;i<=a.length;i++){
+      cur=[i];
+      for(j=1;j<=b.length;j++){
+        best=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+        if(i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) best=Math.min(best,before[j-2]+1);
+        cur.push(best);
+      }
+      before=prev; prev=cur;
+    }
+    return Math.min.apply(null,prev);
+  }
+  function typo(o,q){
+    var total=0, typed=words(q);
+    if(!typed.some(function(w){ return w.length>3; })) return -1;
+    return typed.every(function(w){
+      var near=o.words.filter(function(h){ return h[0]===w[0]; }).map(function(h){ return off(w,h); });
+      var least=Math.min.apply(null,near); total+=least;
+      return least<=(w.length<4 ? 0 : w.length<8 ? 1 : 2);
+    }) ? total : -1;
   }
 
   function build(name,options,searchLabel){
@@ -2552,7 +2580,8 @@ try{
     options.forEach(function(o,i){
       var key=fold(o.label);
       if(order.some(function(x){ return x.key===key; })) return;
-      order.push({key:key,make:function(){ return rows[key]||(rows[key]=row(o,i)); }});
+      var aliases=(Array.isArray(o.aliases) ? o.aliases : []).map(fold);
+      order.push({key:key,aliases:aliases,words:words([key].concat(aliases).join(' ')),make:function(){ return rows[key]||(rows[key]=row(o,i)); }});
     });
     if(!rows.other && !order.some(function(x){ return x.key==='other'; })) return;
 
@@ -2565,17 +2594,23 @@ try{
     function draw(){
       var q=fold(search.value), other=null, picked=[], found=[];
       Object.keys(rows).forEach(function(k){ if(k!=='other' && rows[k].querySelector('input').checked) picked.push(k); });
-      order.forEach(function(o,i){
-        if(o.key==='other'){ other=o; return; }
-        if(picked.indexOf(o.key)>-1) return;
-        var r=q ? rank(o.key,q) : 0;
-        if(r>-1) found.push({o:o,r:r,i:i});
-      });
+      function find(by){
+        var any=false;
+        order.forEach(function(o,i){
+          if(o.key==='other'){ other=o; return; }
+          var r=q ? by(o,q) : 0;
+          if(r<0) return;
+          any=true;
+          if(picked.indexOf(o.key)<0) found.push({o:o,r:r,i:i});
+        });
+        return any;
+      }
+      var any=find(rank) || find(typo);
       found.sort(function(a,b){ return a.r-b.r || a.i-b.i; });
       var shown=picked.map(function(k){ return rows[k]; }).concat(found.slice(0,LIMIT).map(function(f){ return f.o.make(); }));
       shown.push(rows.other||other.make());
       box.replaceChildren.apply(box,shown);
-      count.textContent = !found.length ? 'No match. Try another word, or choose Other and tell us.'
+      count.textContent = !any ? 'No match. Try another word, or choose Other and tell us.'
         : found.length>LIMIT ? 'Showing '+LIMIT+' of '+found.length+'. Type to find more.' : '';
     }
     search.addEventListener('input',draw);
