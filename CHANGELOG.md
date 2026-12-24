@@ -9,6 +9,32 @@ site, comparing the build before the change with the build after it.
 
 ---
 
+## 2026-12-24
+
+### Become an Advisor: sign in or join before applying
+
+People now apply from their own SideKix account, the same one the app uses, so
+an applicant keeps their membership whatever is decided (James, 2026-12-24,
+Trello #373). Needs the backend change that lets
+`POST questionnaire/advisor-application` take answers by name to be live first.
+
+- become-an-advisor.html: a join step in front of the four existing steps, built
+  from the page's own fields, buttons and colours. It uses the app's own
+  registration (name, email, phone, 18 or older, terms, then an emailed code),
+  which also lets people turned down through the old form come back. Anyone with
+  an account signs in with a texted or emailed code. The four steps are unchanged
+  except that the last no longer asks for a name and email.
+- The application goes to `questionnaire/advisor-application` with the person's
+  sign-in, in place of `questionnaire/apply`. The sign-in is held in the page only;
+  nothing is stored in the browser. If it runs out, it is renewed, or the person
+  signs in again and their answers are still there.
+- Someone whose application is already open is told before they fill it in.
+
+Checked with Playwright at 1280 and 390 wide against a stand-in for the API, and
+the sign-in calls against staging.
+
+---
+
 ## 2026-11-27
 
 ### Cookies policy: list what the site and the panel actually store
