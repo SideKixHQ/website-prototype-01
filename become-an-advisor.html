@@ -1910,7 +1910,8 @@ window.SIDEKIX_FILE = function (input) {
 <div><label class="f" for="firstname">First&nbsp;name</label><input autocomplete="given-name" id="firstname" type="text"/></div>
 <div><label class="f" for="lastname">Last&nbsp;name</label><input autocomplete="family-name" id="lastname" type="text"/></div>
 </div>
-<div class="fieldgap"><label class="f" for="joinemail">Email</label><input autocomplete="email" id="joinemail" type="email"/></div>
+<div class="fieldgap" id="joinemailwrap"><label class="f" for="joinemail">Email</label><input autocomplete="email" id="joinemail" type="email"/></div>
+<p class="hint" hidden="" id="joinknown"></p>
 <div class="fieldgap" id="joinphonewrap"><label class="f" for="joinphone">Phone&nbsp;number</label>
 <div class="phonerow"><input aria-label="Country code" autocomplete="tel-country-code" id="joinphonecode" inputmode="tel" type="text" value="+1"/><input autocomplete="tel-national" id="joinphone" inputmode="tel" type="text"/></div></div>
 <div class="opts opts-list"><label class="opt"><input id="joinage" type="checkbox"/><span>I am 18 or&nbsp;older</span></label><label class="opt"><input id="jointerms" type="checkbox"/><span>I agree to the Terms and Privacy&nbsp;Policy</span></label></div>
@@ -1936,7 +1937,7 @@ window.SIDEKIX_FILE = function (input) {
 <form data-signin="code" hidden="" id="signin-code" novalidate="">
 <p class="hint" id="code-sent" role="status" style="margin:0 0 16px"></p>
 <label class="f" for="code">Code</label>
-<input autocomplete="one-time-code" id="code" inputmode="numeric" maxlength="6" type="text"/>
+<input autocomplete="one-time-code" id="code" inputmode="numeric" type="text"/>
 <p class="err" id="code-err" role="alert"></p>
 <button class="btn go" type="submit">Continue</button>
 <div class="links"><button class="linkbtn" id="code-resend" type="button">Send a new&nbsp;code</button><button class="linkbtn" id="code-back" type="button">Go&nbsp;back</button></div>
@@ -2391,7 +2392,7 @@ try{
   var steps=document.querySelector('.steps'), note=document.getElementById('stepnote'), signNote=document.getElementById('signinnote'),
       views=[].slice.call(box.querySelectorAll('[data-signin]')),
       NOTES={join:'First, join SideKix',phone:'Sign in',email:'Sign in',code:'Enter your code',stop:'Your application'},
-      OPEN_TO=[null,'invited','withdrawn','rejected','archived'],
+      OPEN_TO=[null,'invited','withdrawn','rejected'],
       session=null, sent=null, joining=null, $=function(id){ return document.getElementById(id); };
 
   function val(id){ return $(id).value.trim(); }
@@ -2402,6 +2403,12 @@ try{
     signNote.textContent=NOTES[name];
     ['phone','email','code','join'].forEach(function(n){ err(n,''); });
     $('joinphonewrap').hidden=name==='join' && !!session;
+    var known=name==='join' && session && (session.user||{}).email;
+    $('joinemailwrap').hidden=!!known; $('joinknown').hidden=!known;
+    if(known){
+      $('joinemail').value=known;
+      $('joinknown').textContent='Your account email is '+known+'. We send application updates there. If it is wrong, change it in the SideKix app before you apply.';
+    }
     if(name==='join' && session) signNote.textContent='Finish joining';
     var first=name==='stop'?$('stop-text'):box.querySelector('[data-signin="'+name+'"] input:not([id$=phonecode])');
     if(first) first.focus({preventScroll:true});
@@ -2419,7 +2426,7 @@ try{
       return r.json().catch(function(){ return {}; }).then(function(d){
         if(r.ok) return d;
         var m=Array.isArray(d.message)?d.message[0]:d.message, e=new Error(m||'Something went wrong. Please try again.');
-        e.fromServer=true; throw e;
+        e.fromServer=true; e.code=d.code; throw e;
       });
     });
   }
@@ -2432,6 +2439,7 @@ try{
       if(m==='OTP expired') m='That code has expired. Send a new code.';
       if(m==='Email is already registered') m='That email already has a SideKix account. Sign in with it instead.';
       if(/already exists$|already linked to another account$/.test(m)) m=m+'. Sign in instead.';
+      if(/^ADVISOR_(REJECTED|WITHDRAWN)$/.test(e.code||'')) m=m+' To apply again, choose Go back, then I am new here, and join with the same email.';
       err(name,m);
     }).then(function(){ btn.disabled=false; btn.innerHTML=old; });
   }
@@ -2449,7 +2457,10 @@ try{
     return {countryCode:'+'+cc,phone:ph};
   }
   function finish(body){
-    return json('/auth/complete-profile',body,session.accessToken).then(function(d){
+    return json('/auth/complete-profile',body,session.accessToken).catch(function(e){
+      if(e.message==='Profile already completed') return {};
+      throw e;
+    }).then(function(d){
       session.user=unwrap(d,'user').user||Object.assign({},session.user,body);
       session.profileCompletionRequired=false;
     });
@@ -2458,6 +2469,9 @@ try{
   function start(){
     var u=session.user||{};
     if(session.profileCompletionRequired) return view('join');
+    if(u.role==='user' && u.advisorStatus==='archived') return stop('Your earlier advisor application is closed. Write to Advisors@sidekixhq.com if you would like to talk about applying again.');
+    var from=/^(rejected|withdrawn)$/.test(u.advisorStatus||'') && u.advisorAppliedAt ? new Date(new Date(u.advisorAppliedAt).getTime()+30*864e5) : null;
+    if(from && from>new Date()) return stop('You can apply again from '+from.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})+'.');
     if(u.role!=='user' || OPEN_TO.indexOf(u.advisorStatus||null)<0){
       return stop(u.role==='user'
         ?'Your advisor application is already with us. We will email you about next steps.'
