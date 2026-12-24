@@ -9,6 +9,24 @@ site, comparing the build before the change with the build after it.
 
 ---
 
+## 2026-12-24
+
+### Become an Advisor: the app's full lists, with search
+
+Business type, expertise and strengths were short lists written into the page.
+They now come from the same place the app reads them, so the two always match.
+
+- become-an-advisor.html: each of the three lists shows its 20 most popular
+  choices and "Other", with a search box that finds the rest as people type.
+  Choices already made stay at the top. What is sent has not changed: choices
+  still go by name.
+- The short lists stay in the page and are used if the lists cannot be loaded.
+
+Checked with Playwright at 1280 and 390 wide against a stand-in for the API,
+with the lists loaded, too short to need a search, and unreachable.
+
+---
+
 ## 2026-11-27
 
 ### Cookies policy: list what the site and the panel actually store
