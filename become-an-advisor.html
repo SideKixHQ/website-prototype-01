@@ -868,7 +868,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .linkbtn{background:none;border:none;min-height:44px;padding:0 6px;font-family:var(--body);font-size:15px;color:var(--gold-pale);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .linkbtn:focus-visible{outline:3px solid var(--gold-pale);outline-offset:3px}
 .signin .stepnote{text-align:center}
-.signin [data-signin][hidden],.steps[hidden],.stepnote[hidden],.appform[hidden]{display:none}
+.signin [hidden],#welcomeback[hidden],.steps[hidden],.stepnote[hidden],.appform[hidden]{display:none}
 
 @media(max-width:760px){
   .app{padding:104px 0 70px}
@@ -1904,51 +1904,54 @@ window.SIDEKIX_FILE = function (input) {
 <p class="kx-backrow"><a class="kx-bk" href="advisors.html"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg> Back to&nbsp;Advisors</a></p><h1>Put your experience<br/>where it <em>counts</em>.</h1>
 <p class="lede">Advisors on SideKix™ are people who have already stood where our members are standing. Tell us about your work and we will be in&nbsp;touch.</p>
 <div class="signin" id="signin">
-<p aria-live="polite" class="stepnote" id="signinnote">First, sign in or&nbsp;join</p>
-<form data-signin="phone" id="signin-phone" novalidate="">
-<label class="f" for="phone">Your phone&nbsp;number</label>
+<p aria-live="polite" class="stepnote" id="signinnote">First, join&nbsp;SideKix</p>
+<form data-signin="join" id="signin-join" novalidate="">
+<div class="rowtwo">
+<div><label class="f" for="firstname">First&nbsp;name</label><input autocomplete="given-name" id="firstname" type="text"/></div>
+<div><label class="f" for="lastname">Last&nbsp;name</label><input autocomplete="family-name" id="lastname" type="text"/></div>
+</div>
+<div class="fieldgap"><label class="f" for="joinemail">Email</label><input autocomplete="email" id="joinemail" type="email"/></div>
+<div class="fieldgap" id="joinphonewrap"><label class="f" for="joinphone">Phone&nbsp;number</label>
+<div class="phonerow"><input aria-label="Country code" autocomplete="tel-country-code" id="joinphonecode" inputmode="tel" type="text" value="+1"/><input autocomplete="tel-national" id="joinphone" inputmode="tel" type="text"/></div></div>
+<div class="opts opts-list"><label class="opt"><input id="joinage" type="checkbox"/><span>I am 18 or&nbsp;older</span></label><label class="opt"><input id="jointerms" type="checkbox"/><span>I agree to the Terms and Privacy&nbsp;Policy</span></label></div>
+<p class="hint">Read the <a href="terms.html" rel="noopener" target="_blank">Terms &amp;&nbsp;Conditions</a> and the <a href="privacy.html" rel="noopener" target="_blank">Privacy&nbsp;Policy</a>. This is the same account you use in the SideKix&nbsp;app.</p>
+<p class="err" id="join-err" role="alert"></p>
+<button class="btn go" type="submit">Continue</button>
+<div class="links"><button class="linkbtn" data-goto="phone" type="button">Already have an account? Sign&nbsp;in</button></div>
+</form>
+<form data-signin="phone" hidden="" id="signin-phone" novalidate="">
+<label class="f" for="phone">The phone number on your SideKix&nbsp;account</label>
 <div class="phonerow"><input aria-label="Country code" autocomplete="tel-country-code" id="phonecode" inputmode="tel" type="text" value="+1"/><input autocomplete="tel-national" id="phone" inputmode="tel" type="text"/></div>
 <p class="err" id="phone-err" role="alert"></p>
 <button class="btn go" type="submit">Text me a&nbsp;code</button>
-<p class="hint">It is the same account you use in the SideKix app. New here? This makes your account, then you can&nbsp;apply.</p>
-<div class="links"><button class="linkbtn" data-goto="email" type="button">Already a member? Sign in with&nbsp;email</button></div>
+<div class="links"><button class="linkbtn" data-goto="email" type="button">Use my email&nbsp;instead</button><button class="linkbtn" data-goto="join" type="button">I am new&nbsp;here</button></div>
 </form>
 <form data-signin="email" hidden="" id="signin-email" novalidate="">
 <label class="f" for="signinemail">The email on your SideKix&nbsp;account</label>
 <input autocomplete="email" id="signinemail" type="email"/>
 <p class="err" id="email-err" role="alert"></p>
 <button class="btn go" type="submit">Email me a&nbsp;code</button>
-<div class="links"><button class="linkbtn" data-goto="phone" type="button">Use my phone number&nbsp;instead</button></div>
+<div class="links"><button class="linkbtn" data-goto="phone" type="button">Use my phone&nbsp;instead</button><button class="linkbtn" data-goto="join" type="button">I am new&nbsp;here</button></div>
 </form>
 <form data-signin="code" hidden="" id="signin-code" novalidate="">
-<p class="hint" id="code-sent" style="margin:0 0 16px"></p>
+<p class="hint" id="code-sent" role="status" style="margin:0 0 16px"></p>
 <label class="f" for="code">Code</label>
 <input autocomplete="one-time-code" id="code" inputmode="numeric" maxlength="6" type="text"/>
 <p class="err" id="code-err" role="alert"></p>
 <button class="btn go" type="submit">Continue</button>
 <div class="links"><button class="linkbtn" id="code-resend" type="button">Send a new&nbsp;code</button><button class="linkbtn" id="code-back" type="button">Go&nbsp;back</button></div>
 </form>
-<form data-signin="join" hidden="" id="signin-join" novalidate="">
-<div class="rowtwo">
-<div><label class="f" for="firstname">First&nbsp;name</label><input autocomplete="given-name" id="firstname" type="text"/></div>
-<div><label class="f" for="lastname">Last&nbsp;name</label><input autocomplete="family-name" id="lastname" type="text"/></div>
-</div>
-<div class="fieldgap"><label class="f" for="joinemail">Email</label><input autocomplete="email" id="joinemail" type="email"/></div>
-<div class="opts opts-list"><label class="opt"><input id="joinage" type="checkbox"/><span>I am 18 or&nbsp;older</span></label><label class="opt"><input id="jointerms" type="checkbox"/><span>I agree to the Terms and Privacy&nbsp;Policy</span></label></div>
-<p class="hint">Read the <a href="terms.html" rel="noopener" target="_blank">Terms &amp;&nbsp;Conditions</a> and the <a href="privacy.html" rel="noopener" target="_blank">Privacy&nbsp;Policy</a>.</p>
-<p class="err" id="join-err" role="alert"></p>
-<button class="btn go" type="submit">Join and start my&nbsp;application</button>
-</form>
 <div data-signin="stop" hidden="" id="signin-stop">
-<p id="stop-text" role="status" style="color:#E1D7BE;text-align:center;line-height:1.65"></p>
+<p id="stop-text" style="color:#E1D7BE;text-align:center;line-height:1.65" tabindex="-1"></p>
 <div class="links"><button class="linkbtn" data-goto="phone" type="button">Use a different&nbsp;account</button></div>
 </div>
 </div>
+<p class="hint" hidden="" id="welcomeback" role="status" style="max-width:760px;margin:0 auto 16px">Welcome back. Your account is no longer being&nbsp;deleted.</p>
 <div aria-hidden="true" class="steps" hidden="">
 <span class="now"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span>
 </div>
 <p aria-live="polite" class="stepnote" hidden="" id="stepnote">Step 1 of 4 · Your&nbsp;business</p>
-<form class="appform" hidden="" id="appform" novalidate=""><div aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"><label>Company website<input type="text" name="company_website" id="ahp" tabindex="-1" autocomplete="off"></label></div>
+<form class="appform" hidden="" id="appform" novalidate="">
 <!-- 1 -->
 <div class="panel on" data-panel="0">
 <fieldset>
@@ -2387,19 +2390,23 @@ try{
   var box=document.getElementById('signin'), form=document.getElementById('appform'); if(!box||!form) return;
   var steps=document.querySelector('.steps'), note=document.getElementById('stepnote'), signNote=document.getElementById('signinnote'),
       views=[].slice.call(box.querySelectorAll('[data-signin]')),
-      NOTES={phone:'First, sign in or join',email:'Sign in',code:'Enter your code',join:'You are new here',stop:'Your application'},
+      NOTES={join:'First, join SideKix',phone:'Sign in',email:'Sign in',code:'Enter your code',stop:'Your application'},
       OPEN_TO=[null,'invited','withdrawn','rejected','archived'],
-      session=null, sent=null, $=function(id){ return document.getElementById(id); };
+      session=null, sent=null, joining=null, $=function(id){ return document.getElementById(id); };
 
   function val(id){ return $(id).value.trim(); }
   function err(name,msg){ $(name+'-err').textContent=msg||''; }
   function view(name){
-    form.hidden=steps.hidden=note.hidden=true; box.hidden=false;
+    form.hidden=steps.hidden=note.hidden=$('welcomeback').hidden=true; box.hidden=false;
     views.forEach(function(x){ x.hidden=x.dataset.signin!==name; });
     signNote.textContent=NOTES[name];
     ['phone','email','code','join'].forEach(function(n){ err(n,''); });
-    var first=box.querySelector('[data-signin="'+name+'"] input:not(#phonecode)');
+    $('joinphonewrap').hidden=name==='join' && !!session;
+    if(name==='join' && session) signNote.textContent='Finish joining';
+    var first=name==='stop'?$('stop-text'):box.querySelector('[data-signin="'+name+'"] input:not([id$=phonecode])');
     if(first) first.focus({preventScroll:true});
+    var top=box.getBoundingClientRect().top;
+    if(top<90 || top>window.innerHeight*.6) window.scrollTo({top:top+window.scrollY-90});
   }
   function call(path,body,token){
     var isForm=body instanceof FormData, headers={'x-device-agent':'web'};
@@ -2423,42 +2430,65 @@ try{
       var m=e.fromServer?e.message:'We could not reach SideKix. Please check your connection and try again.';
       if(m==='Invalid OTP') m='That code is not right. Please check it and try again.';
       if(m==='OTP expired') m='That code has expired. Send a new code.';
-      if(m==='Email is already registered') m='That email already has a SideKix account. Use a different account and sign in with that email.';
+      if(m==='Email is already registered') m='That email already has a SideKix account. Sign in with it instead.';
+      if(/already exists$|already linked to another account$/.test(m)) m=m+'. Sign in instead.';
       err(name,m);
     }).then(function(){ btn.disabled=false; btn.innerHTML=old; });
   }
+  function digits(id){ return val(id).replace(/\D/g,''); }
+  function phoneFrom(prefix,name){
+    var cc=digits(prefix+'code'), raw=val(prefix), ph=digits(prefix);
+    if(!cc){ err(name,'Please add your country code.'); return null; }
+    if((/^(\+|00)/).test(raw)){
+      ph=ph.replace(/^00/,'');
+      if(ph.indexOf(cc)!==0){ err(name,'That number does not start with the country code +'+cc+'. Please check both.'); return null; }
+      ph=ph.slice(cc.length);
+    }
+    if(cc==='1' && ph.length===11 && ph.charAt(0)==='1') ph=ph.slice(1);
+    if(cc==='1' ? ph.length!==10 : !/^\d{7,14}$/.test(ph)){ err(name,'Please add your full phone number.'); return null; }
+    return {countryCode:'+'+cc,phone:ph};
+  }
+  function finish(body){
+    return json('/auth/complete-profile',body,session.accessToken).then(function(d){
+      session.user=unwrap(d,'user').user||Object.assign({},session.user,body);
+      session.profileCompletionRequired=false;
+    });
+  }
+  function stop(text){ $('stop-text').textContent=text; view('stop'); }
   function start(){
     var u=session.user||{};
     if(session.profileCompletionRequired) return view('join');
     if(u.role!=='user' || OPEN_TO.indexOf(u.advisorStatus||null)<0){
-      $('stop-text').textContent=u.role==='user'
+      return stop(u.role==='user'
         ?'Your advisor application is already with us. We will email you about next steps.'
-        :'This account is already set up for our team or our Advisors, so there is nothing to apply for.';
-      return view('stop');
+        :'This account is already set up for our team or our Advisors, so there is nothing to apply for.');
     }
+    $('welcomeback').hidden=!session.deletionCancelled;
     $('applyingas').textContent='Applying as '+[window.__kxAccount.name(),window.__kxAccount.email()].filter(Boolean).join(', ')+'.';
     box.hidden=true; form.hidden=steps.hidden=note.hidden=false;
     var h=form.querySelector('.panel.on legend');
     if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
     window.scrollTo({top:document.querySelector('.app').getBoundingClientRect().top+window.scrollY-90});
   }
+  function register(how){
+    return json('/auth/register',Object.assign({marketingOptIn:false,countryCode:how.countryCode,phone:how.phone},joining)).then(function(d){ codeSent(how,d); });
+  }
   function codeSent(how,d){
     sent={how:how,otpId:unwrap(d,'otpId').otpId};
     $('code').value='';
     view('code');
-    $('code-sent').textContent=how.type==='phone'
-      ?'We texted a 6-digit code to '+how.countryCode+' '+(how.countryCode==='+1'?how.phone.replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3'):how.phone)+'.'
-      :'If '+how.email+' has a SideKix account, a 6-digit code is on its way. New to SideKix? Go back and use your phone number.';
+    $('code-sent').textContent=how.joining
+      ?'We emailed a 6-digit code to '+how.email+'.'
+      :'If '+(how.type==='phone'?'that phone number':how.email)+' has a SideKix account, a 6-digit code is on its way.';
   }
 
   $('signin-phone').addEventListener('submit',function(e){
     e.preventDefault();
-    var cc='+'+val('phonecode').replace(/\D/g,''), ph=val('phone').replace(/\D/g,'');
-    if(cc==='+1' && ph.length===11 && ph.charAt(0)==='1') ph=ph.slice(1);
-    if(cc==='+') return err('phone','Please add your country code.');
-    if(cc==='+1' ? ph.length!==10 : !/^\d{7,14}$/.test(ph)) return err('phone','Please add your full phone number.');
-    var how={type:'phone',countryCode:cc,phone:ph};
-    busy(e.target.querySelector('.btn'),'Sending...','phone',function(){ return json('/auth/login',how).then(function(d){ codeSent(how,d); }); });
+    var at=phoneFrom('phone','phone'); if(!at) return;
+    var how=Object.assign({type:'phone'},at);
+    busy(e.target.querySelector('.btn'),'Sending...','phone',function(){
+      return json('/otp/resend',Object.assign({purpose:'login'},how)).then(function(d){ codeSent(how,d); });
+    });
   });
   $('signin-email').addEventListener('submit',function(e){
     e.preventDefault();
@@ -2474,22 +2504,28 @@ try{
     var code=val('code').replace(/\D/g,'');
     if(code.length!==6) return err('code','Please enter the 6-digit code.');
     var body={otpId:sent.otpId,code:code};
-    if(sent.how.type==='phone') body.phone=sent.how.countryCode+sent.how.phone; else body.email=sent.how.email;
+    if(sent.how.phone) body.phone=sent.how.countryCode+sent.how.phone;
+    if(sent.how.email) body.email=sent.how.email;
     busy(e.target.querySelector('.btn'),'Checking...','code',function(){
       return json('/otp/verify',body).then(function(d){
         session=unwrap(d,'accessToken');
-        if(!session.accessToken) throw new Error();
+        if(!session.accessToken){ session=null; throw new Error(); }
+        var u=session.user||{}, mine=joining && sent.how.joining && (u.role==='user') ? joining : null;
+        joining=null;
+        if(mine && session.profileCompletionRequired) return finish(mine).then(start,function(e){ start(); err('join',e.fromServer?e.message:'Something went wrong. Please try again.'); });
         start();
       });
     });
   });
   $('code-resend').addEventListener('click',function(e){
-    var how=sent.how;
+    var how=sent.how, body={purpose:'login',type:how.type};
+    if(how.type==='phone'){ body.countryCode=how.countryCode; body.phone=how.phone; } else body.email=how.email;
     busy(e.target,'Sending...','code',function(){
-      return json('/otp/resend',Object.assign({purpose:'login'},how)).then(function(d){ codeSent(how,d); $('code-sent').textContent='A new code is on its way.'; });
+      if(how.joining) return register(how);
+      return json('/otp/resend',body).then(function(d){ codeSent(how,d); });
     });
   });
-  $('code-back').addEventListener('click',function(){ view(sent.how.type); });
+  $('code-back').addEventListener('click',function(){ view(sent.how.joining?'join':sent.how.type); });
   $('signin-join').addEventListener('submit',function(e){
     e.preventDefault();
     var body={firstName:val('firstname'),lastName:val('lastname'),email:val('joinemail').toLowerCase(),termsAccepted:true,ageConfirmed:true};
@@ -2497,16 +2533,15 @@ try{
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) return err('join','Please add an email we can reply to.');
     if(!$('joinage').checked) return err('join','You need to be 18 or older to join.');
     if(!$('jointerms').checked) return err('join','Please agree to the Terms and Privacy Policy.');
-    busy(e.target.querySelector('.btn'),'Joining...','join',function(){
-      return json('/auth/complete-profile',body,session.accessToken).then(function(d){
-        session.user=unwrap(d,'user').user||Object.assign({},session.user,body);
-        session.profileCompletionRequired=false;
-        start();
-      });
+    if(session) return busy(e.target.querySelector('.btn'),'Joining...','join',function(){ return finish(body).then(start); });
+    var at=phoneFrom('joinphone','join'); if(!at) return;
+    busy(e.target.querySelector('.btn'),'Sending...','join',function(){
+      joining=body;
+      return register(Object.assign({type:'email',email:body.email,joining:true},at));
     });
   });
   box.addEventListener('click',function(e){
-    var b=e.target.closest('[data-goto]'); if(b){ session=null; view(b.dataset.goto); }
+    var b=e.target.closest('[data-goto]'); if(b){ session=joining=null; view(b.dataset.goto); }
   });
 
   window.__kxAccount={
@@ -2678,8 +2713,6 @@ try{
       data.append('photo', document.getElementById('photo').files[0]);
       var cvFile=document.getElementById('cv').files[0];
       if(cvFile) data.append('resume', cvFile);
-      var trap=(document.getElementById('ahp')||{}).value||'';
-      if(trap) return reveal();
 
       var failed=function(message){
         if(sendBtn){ sendBtn.disabled=false; sendBtn.textContent=sendLbl; }
@@ -2689,14 +2722,14 @@ try{
         .then(function(r){
           if(r.ok) return reveal();
           return r.json().catch(function(){ return {}; }).then(function(body){
-            var m=body && body.message;
+            var m=body && body.message, missing=(body && (body.missingFields || (body.data||{}).missingFields)) || [];
             if(Array.isArray(m)) m=m[0];
             if(r.status===401){
               if(sendBtn){ sendBtn.disabled=false; sendBtn.textContent=sendLbl; }
               return window.__kxAccount.again();
             }
-            if(body && body.missingFields && body.missingFields.indexOf('firstName')>-1) m='Your SideKix account has no name yet. Add it in the app under Personal Details, then send this again.';
-            if(body && body.missingFields && body.missingFields.length && !m) m='Please check the highlighted answers.';
+            if(/^(firstName|lastName)$/.test(missing[0])) m='Your SideKix account needs your first and last name. Add them in the app under Personal Details, then send this again.';
+            if(missing.length && !m) m='Please check the highlighted answers.';
             failed(m || 'Something went wrong. Please try again.');
           });
         })

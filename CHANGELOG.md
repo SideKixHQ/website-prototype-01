@@ -18,12 +18,12 @@ an applicant keeps their membership whatever is decided (James, 2026-12-24,
 Trello #373). Needs the backend change that lets
 `POST questionnaire/advisor-application` take answers by name to be live first.
 
-- become-an-advisor.html: a sign-in step in front of the four existing steps,
-  built from the page's own fields, buttons and colours. A phone number and a
-  texted code, or an emailed code for people who already have an account. New
-  people add their name and email, confirm they are 18 or older and agree to the
-  terms. The four steps are unchanged except that the last no longer asks for
-  a name and email.
+- become-an-advisor.html: a join step in front of the four existing steps, built
+  from the page's own fields, buttons and colours. It uses the app's own
+  registration (name, email, phone, 18 or older, terms, then an emailed code),
+  which also lets people turned down through the old form come back. Anyone with
+  an account signs in with a texted or emailed code. The four steps are unchanged
+  except that the last no longer asks for a name and email.
 - The application goes to `questionnaire/advisor-application` with the person's
   sign-in, in place of `questionnaire/apply`. The sign-in is held in the page only;
   nothing is stored in the browser. If it runs out, it is renewed, or the person
