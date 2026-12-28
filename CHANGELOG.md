@@ -33,6 +33,24 @@ Trello #373). Needs the backend change that lets
 Checked with Playwright at 1280 and 390 wide against a stand-in for the API, and
 the sign-in calls against staging.
 
+### Become an Advisor: the app's full lists, with search
+
+Business type, expertise and strengths were short lists written into the page.
+They now come from the same place the app reads them, so the two always match.
+
+- become-an-advisor.html: each of the three lists shows its 20 most popular
+  choices and "Other", with a search box that finds the rest as people type.
+  Choices already made stay at the top. What is sent has not changed: choices
+  still go by name.
+- Search also knows other names for a choice ("airbnb", "mechanic") once the API
+  sends them, and forgives small typos.
+- The short lists stay in the page and are used if the lists cannot be loaded.
+- The progress bar keeps finished steps gold. They were vanishing, because they
+  share a class name with the hidden thank-you panel.
+
+Checked with Playwright at 1280 and 390 wide against a stand-in for the API,
+with the lists loaded, too short to need a search, and unreachable.
+
 ---
 
 ## 2026-11-27
