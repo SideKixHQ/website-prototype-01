@@ -2442,7 +2442,6 @@ try{
       if(m==='OTP expired') m='That code has expired. Send a new code.';
       if(m==='Email is already registered') m='That email already has a SideKix account. Sign in with it instead.';
       if(/already exists$|already linked to another account$/.test(m)) m=m+'. Sign in instead.';
-      if(/^ADVISOR_(REJECTED|WITHDRAWN)$/.test(e.code||'')) m=m+' To apply again, choose Go back, then I am new here, and join with the same email.';
       err(name,m);
     }).then(function(){ btn.disabled=false; btn.innerHTML=old; });
   }
@@ -2474,7 +2473,7 @@ try{
     if(session.profileCompletionRequired) return view('join');
     if(u.role==='user' && u.advisorStatus==='archived') return stop('Your earlier advisor application is closed. Write to Advisors@sidekixhq.com if you would like to talk about applying again.');
     var from=/^(rejected|withdrawn)$/.test(u.advisorStatus||'') && u.advisorAppliedAt ? new Date(new Date(u.advisorAppliedAt).getTime()+30*864e5) : null;
-    if(from && from>new Date()) return stop('You can apply again from '+from.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})+'.');
+    if(from && from>new Date()) return stop('Your SideKix account is ready to use in the app. You can send a new advisor application from '+from.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})+'.');
     if(u.role!=='user' || OPEN_TO.indexOf(u.advisorStatus||null)<0){
       return stop(u.role==='user'
         ?'Your advisor application is already with us. We will email you about next steps.'
